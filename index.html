@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spectrum Playworks | North Phoenix Hybrid Sensory Gym & Clinical Space</title>
+  <meta name="description" content="A 2,700 sq. ft. purpose-built sensory therapy and recreation facility in North Phoenix, AZ—with strict capacity caps, smart-lock clinical access, and 15-minute Sensory Reset passes." />
+
+  <!-- Geometric Sans-Serif Fonts with Clean Straight-Stemmed Lowercase 't' -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Brand Configuration Matching the Exact 4-Quadrant Emblem Palette -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              teal: '#7EC4B6',
+              tealDark: '#4D9183',
+              tealLight: '#EFF8F6',
+              gold: '#D4B44C',
+              goldDark: '#9B7E21',
+              goldLight: '#FAF6E8',
+              slate: '#6E8191',
+              slateDark: '#4C5D6C',
+              slateLight: '#F0F3F5',
+              coral: '#EB7A53',
+              coralDark: '#C65630',
+              coralLight: '#FDF2EE',
+              cream: '#FAF9F6',
+              charcoal: '#2C353D',
+              wordmark: '#2C353D',
+              muted: '#58636D'
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'Jost', 'sans-serif'],
+            body: ['Jost', 'Outfit', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 32px rgba(44, 53, 61, 0.05)',
+            card: '0 4px 20px rgba(44, 53, 61, 0.04)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Sensory-calm base styling: warm cream backdrop, clean geometry, zero jarring flashes */
+    body {
+      background-color: #FAF9F6;
+      color: #2C353D;
+      font-family: 'Jost', 'Outfit', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Outfit', 'Jost', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .calm-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .calm-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(44, 53, 61, 0.07);
+    }
+
+    /* Smooth accordion chevron rotation */
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Architectural concept rendering preview cards */
+    .pod-render {
+      margin: 1rem 0 0;
+      border-radius: 0.875rem;
+      overflow: hidden;
+      border: 1px solid rgba(44, 53, 61, 0.12);
+      background: #ffffff;
+      cursor: zoom-in;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pod-render:hover {
+      border-color: #4D9183;
+      box-shadow: 0 6px 18px rgba(44, 53, 61, 0.08);
+    }
+    .pod-render img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .pod-render figcaption {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      color: #58636D;
+      background: #FAF9F6;
+      border-top: 1px solid rgba(44, 53, 61, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Clean print output for the Clinician Non-Binding LOI */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #loi-printable-area, #loi-printable-area * {
+        visibility: visible;
+      }
+      #loi-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: 1px solid #d1d5db;
+        padding: 2rem;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="selection:bg-brand-teal/30 selection:text-brand-charcoal">
+
+  <!-- MASTER INLINE SVG DEFINITIONS FOR THE EXACT SPECTRUM PLAYWORKS LOGO -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <!-- Clip path for the rounded-square emblem -->
+      <clipPath id="emblem-rounded-clip">
+        <rect x="4" y="4" width="112" height="112" rx="30" ry="30" />
+      </clipPath>
+
+      <!-- 1. FOUR-QUADRANT SENSORY EMBLEM -->
+      <g id="sp-emblem-icon">
+        <g clip-path="url(#emblem-rounded-clip)">
+          <!-- Base Quadrant Backgrounds -->
+          <!-- Top-Left: Soft Pastel Teal (#7EC4B6) -->
+          <rect x="4" y="4" width="56" height="56" fill="#7EC4B6" />
+          <!-- Top-Right: Muted Warm Gold (#D4B44C) -->
+          <rect x="60" y="4" width="56" height="56" fill="#D4B44C" />
+          <!-- Bottom-Left: Dusty Slate Blue (#6E8191) -->
+          <rect x="4" y="60" width="56" height="56" fill="#6E8191" />
+          <!-- Bottom-Right: Warm Coral Orange (#EB7A53) -->
+          <rect x="60" y="60" width="56" height="56" fill="#EB7A53" />
+
+          <!-- Outer Ring Quadrant Graphics -->
+          <!-- Top-Left Outer: Sun / Light Rays radiating from center -->
+          <g fill="#FFFFFF" opacity="0.28">
+            <polygon points="56,56 12,18 22,10" />
+            <polygon points="56,56 30,6 42,4" />
+            <polygon points="56,56 6,34 10,24" />
+            <polygon points="56,56 4,48 5,39" />
+          </g>
+
+          <!-- Top-Right Outer: Vertical Sound-Wave Bars & Dots -->
+          <g fill="#FFFFFF" opacity="0.45">
+            <circle cx="71" cy="34" r="2.2" />
+            <rect x="77" y="27" width="3.5" height="14" rx="1.75" />
+            <rect x="84" y="19" width="3.5" height="30" rx="1.75" />
+            <rect x="91" y="14" width="3.5" height="40" rx="1.75" />
+            <rect x="98" y="22" width="3.5" height="24" rx="1.75" />
+            <rect x="105" y="29" width="3.5" height="10" rx="1.75" />
+            <circle cx="112" cy="34" r="2.2" />
+          </g>
+
+          <!-- Bottom-Left Outer: Swirling Aroma / Scent Waves -->
+          <g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.32">
+            <path d="M24,102 C18,91 31,84 25,73" />
+            <path d="M33,105 C27,93 40,86 34,74" />
+            <path d="M42,101 C36,90 48,83 43,72" />
+          </g>
+
+          <!-- Bottom-Right Outer: Flowing Tactile / Movement Wave Curves -->
+          <g fill="#FFFFFF" opacity="0.22">
+            <path d="M62,72 Q82,66 96,82 T116,96 L116,116 L62,116 Z" />
+            <path d="M62,88 Q80,82 94,98 T116,112 L116,116 L62,116 Z" />
+          </g>
+
+          <!-- Inner Circle Quadrant Icons -->
+          <!-- Top-Left Inner: Small Sun Icon -->
+          <g transform="translate(45, 45)" fill="#FFFFFF" stroke="#FFFFFF" opacity="0.88">
+            <circle cx="0" cy="0" r="3.6" stroke="none" />
+            <line x1="0" y1="-7.5" x2="0" y2="-5.4" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="0" y1="5.4" x2="0" y2="7.5" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="-7.5" y1="0" x2="-5.4" y2="0" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="5.4" y1="0" x2="7.5" y2="0" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="-5.3" y1="-5.3" x2="-3.8" y2="-3.8" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="3.8" y1="3.8" x2="5.3" y2="5.3" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="-5.3" y1="5.3" x2="-3.8" y2="3.8" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="3.8" y1="-3.8" x2="5.3" y2="-5.3" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Top-Right Inner: Speaker & Music Note Icon -->
+          <g transform="translate(74, 45)" fill="#FFFFFF" opacity="0.88">
+            <polygon points="-7,-2.5 -4,-2.5 -1,-5.5 -1,5.5 -4,2.5 -7,2.5" />
+            <path d="M1.5,-3 C3,-1.5 3,1.5 1.5,3" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="5.5" cy="3.5" r="1.8" />
+            <path d="M7,3.5 L7,-3.5 L10,-2.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <!-- Bottom-Left Inner: Botanical / Leaf Icon -->
+          <g transform="translate(45, 75)" fill="#FFFFFF" opacity="0.88">
+            <path d="M0,5 C-5,4 -7,0 -6,-4 C-2,-4 0,-1 0,5 Z" />
+            <path d="M0,5 C5,4 7,0 6,-4 C2,-4 0,-1 0,5 Z" />
+            <path d="M0,2 C-2,-2 0,-6 0,-7 C0,-6 2,-2 0,2 Z" />
+          </g>
+
+          <!-- Bottom-Right Inner: Active / Running Child Figure Icon -->
+          <g transform="translate(74, 75)" fill="#FFFFFF" stroke="#FFFFFF" opacity="0.9">
+            <circle cx="1.5" cy="-5.5" r="2.1" stroke="none" />
+            <path d="M-4,-2 L0.5,-2.5 L4.5,-4.5 M0.5,-2.5 L-1,2 L-4.5,5.5 M-1,2 L3,3.5 L4,7" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <!-- Concentric White Circular Rings -->
+          <circle cx="60" cy="60" r="23" fill="none" stroke="#FFFFFF" stroke-width="3.4" />
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#FFFFFF" stroke-width="3.6" />
+
+          <!-- Crisp White Center Cross Divider -->
+          <line x1="60" y1="2" x2="60" y2="118" stroke="#FFFFFF" stroke-width="3.8" />
+          <line x1="2" y1="60" x2="118" y2="60" stroke="#FFFFFF" stroke-width="3.8" />
+        </g>
+      </g>
+
+      <!-- 2. STACKED WORDMARK TYPOGRAPHY (Bold "Spectrum" + Regular "Playworks" with Clean 'p' Descender Clearance) -->
+      <g id="sp-stacked-wordmark">
+        <text x="160" y="64"
+              text-anchor="middle"
+              font-family="'Outfit', 'Jost', sans-serif"
+              font-weight="700"
+              font-size="54"
+              letter-spacing="-1.2"
+              fill="currentColor">Spectrum</text>
+        <text x="176" y="114"
+              text-anchor="middle"
+              font-family="'Outfit', 'Jost', sans-serif"
+              font-weight="400"
+              font-size="47"
+              letter-spacing="-0.4"
+              fill="currentColor">Playworks</text>
+      </g>
+
+      <!-- 3. HORIZONTAL LOCKUP (Emblem Left + Stacked Wordmark Right) -->
+      <g id="sp-logo-horizontal">
+        <use href="#sp-emblem-icon" x="0" y="8" />
+        <use href="#sp-stacked-wordmark" x="118" y="8" />
+      </g>
+
+      <!-- 4. VERTICAL CENTERED LOCKUP (Emblem Top + Stacked Wordmark Bottom) -->
+      <g id="sp-logo-stacked">
+        <use href="#sp-emblem-icon" x="100" y="4" />
+        <use href="#sp-stacked-wordmark" x="0" y="136" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- 1. STICKY HEADER -->
+  <header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur-md border-b border-brand-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 sm:h-24">
+        <!-- Brand Logo Lockup (Exact Inline SVG) -->
+        <a href="#" class="flex items-center group focus:outline-none text-brand-wordmark" aria-label="Spectrum Playworks Home">
+          <svg class="h-14 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]" viewBox="0 0 432 136" role="img" aria-label="Spectrum Playworks Logo">
+            <use href="#sp-logo-horizontal" />
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-brand-charcoal/85">
+          <a href="#zones" class="hover:text-brand-tealDark transition-colors py-2">Zones</a>
+          <a href="#clinicians" class="hover:text-brand-tealDark transition-colors py-2">Memberships</a>
+          <a href="#reset-passes" class="hover:text-brand-tealDark transition-colors py-2">Reset Passes</a>
+          <a href="#schedule" class="hover:text-brand-tealDark transition-colors py-2">Schedule &amp; Caps</a>
+          <a href="#faq" class="hover:text-brand-tealDark transition-colors py-2">FAQ</a>
+        </nav>
+
+        <!-- Primary CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#prelaunch" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-charcoal text-white font-heading font-semibold text-xs sm:text-sm hover:bg-brand-slateDark transition-colors shadow-sm">
+            Join Waitlist / LOI
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" class="lg:hidden p-3 rounded-xl border border-brand-charcoal/15 text-brand-charcoal hover:bg-white">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-brand-charcoal/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#zones" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Zones &amp; Room Caps</a>
+      <a href="#clinicians" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Clinician Memberships</a>
+      <a href="#reset-passes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">15-Min Reset Passes</a>
+      <a href="#schedule" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Schedule &amp; Capacity Caps</a>
+      <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Sensory-Safe Capacity &amp; Parent FAQ</a>
+      <a href="#prelaunch" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold bg-brand-tealLight text-brand-tealDark">Join Waitlist / LOI</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. DUAL-AUDIENCE HERO SECTION (NORTH PHOENIX, AZ) -->
+    <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- North Phoenix Facility Overview Badge Strip -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-7">
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-charcoal/10 text-xs sm:text-sm font-medium text-brand-charcoal shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>
+            North Phoenix, AZ • 2,700 Sq. Ft. | Smart-Lock Access | Strict Capacity Caps
+          </span>
+          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-goldLight border border-brand-gold/30 text-xs sm:text-sm font-medium text-brand-charcoal">
+            Founded by a Phoenix Autism Educator
+          </span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Interactive Audience Toggle & Dynamic Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Audience Switcher Toggle -->
+            <div class="inline-flex flex-wrap sm:flex-nowrap gap-2 p-1.5 rounded-2xl bg-white border border-brand-charcoal/10 shadow-xs" role="tablist" aria-label="Choose Audience Pathway">
+              <button id="hero-tab-clinician" type="button" role="tab" aria-selected="true"
+                class="px-4 sm:px-5 py-3 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-brand-charcoal text-white transition-colors">
+                For Pediatric Clinicians
+              </button>
+              <button id="hero-tab-family" type="button" role="tab" aria-selected="false"
+                class="px-4 sm:px-5 py-3 rounded-xl font-heading font-semibold text-xs sm:text-sm text-brand-charcoal hover:bg-brand-cream transition-colors">
+                For North Phoenix Families
+              </button>
+            </div>
+
+            <!-- Dynamic Clinician Hero Copy -->
+            <div id="hero-content-clinician" class="space-y-5">
+              <h1 class="font-heading font-bold text-3xl sm:text-5xl text-brand-charcoal leading-[1.13]">
+                Clinical Sensory Gym Access in North Phoenix—Without a Commercial Lease.
+              </h1>
+              <p class="text-lg sm:text-xl text-brand-muted leading-relaxed max-w-2xl">
+                Designed specifically for independent and mobile <strong class="text-brand-charcoal font-semibold">OTs, PTs, BCBAs, and SLPs</strong>. Book smart-lock daytime access (<strong class="text-brand-charcoal font-semibold">Mon–Fri, 8:00 AM – 3:00 PM</strong>) capped at just <strong class="text-brand-charcoal font-semibold">5–6 active sessions at once</strong> (~450–540 sq. ft. per pair) plus dual HIPAA charting pods.
+              </p>
+
+              <ul class="grid sm:grid-cols-2 gap-3 pt-1 text-sm text-brand-charcoal">
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-teal/25 text-brand-tealDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>Zero long-term lease commitment</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-teal/25 text-brand-tealDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>Founding tiers from $250/mo</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-teal/25 text-brand-tealDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>Dual soundproof HIPAA charting pods</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-teal/25 text-brand-tealDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>Capped at 5–6 clinicians per block</span>
+                </li>
+              </ul>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="#prelaunch" onclick="switchPortalTab('clinician')" class="px-6 py-4 rounded-xl bg-brand-teal text-brand-charcoal font-heading font-bold text-sm sm:text-base hover:bg-brand-tealDark hover:text-white transition-colors shadow-sm">
+                  Submit Non-Binding Founding LOI
+                </a>
+                <a href="#clinicians" class="px-6 py-4 rounded-xl bg-white border border-brand-charcoal/15 text-brand-charcoal font-heading font-semibold text-sm sm:text-base hover:bg-brand-cream transition-colors">
+                  Explore Membership Tiers
+                </a>
+              </div>
+            </div>
+
+            <!-- Dynamic Family Hero Copy (Hidden by Default) -->
+            <div id="hero-content-family" class="hidden space-y-5">
+              <h1 class="font-heading font-bold text-3xl sm:text-5xl text-brand-charcoal leading-[1.13]">
+                A Judgment-Free Sensory Gym Where North Phoenix Kids Belong.
+              </h1>
+              <p class="text-lg sm:text-xl text-brand-muted leading-relaxed max-w-2xl">
+                Built by a local autism educator with strict, sensory-safe crowd limits (<strong class="text-brand-charcoal font-semibold">10–12 kids max for Open Play</strong>; <strong class="text-brand-charcoal font-semibold">6–7 kids max for Sunday Quiet Hours</strong>). Stop in for a <strong class="text-brand-charcoal font-semibold">15-Minute Sensory Reset Pass ($6–$7)</strong> or 2-hour open play.
+              </p>
+
+              <ul class="grid sm:grid-cols-2 gap-3 pt-1 text-sm text-brand-charcoal">
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-coral/25 text-brand-coralDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>Capped Open Play (12 kids) &amp; Quiet Hours (6–7)</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-coral/25 text-brand-coralDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>15-Min Sensory Reset Passes ($7 / $39 mo)</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-coral/25 text-brand-coralDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>Double-door elopement-safe airlock</span>
+                </li>
+                <li class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl border border-brand-charcoal/8">
+                  <span class="w-5 h-5 rounded-full bg-brand-coral/25 text-brand-coralDark flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                  <span>Arizona ESA itemized receipts available</span>
+                </li>
+              </ul>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <a href="#reset-passes" class="px-6 py-4 rounded-xl bg-brand-coral text-white font-heading font-bold text-sm sm:text-base hover:bg-brand-coralDark transition-colors shadow-sm">
+                  Explore 15-Min Sensory Reset Passes
+                </a>
+                <a href="#prelaunch" onclick="switchPortalTab('family')" class="px-6 py-4 rounded-xl bg-white border border-brand-charcoal/15 text-brand-charcoal font-heading font-semibold text-sm sm:text-base hover:bg-brand-cream transition-colors">
+                  Join Family Waitlist
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Large Crisp Stacked SVG Brand Badge Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-brand-charcoal/10 shadow-soft text-center">
+              <!-- Exact Stacked Brand Mark -->
+              <div class="flex justify-center text-brand-wordmark">
+                <svg class="w-56 sm:w-64 h-auto" viewBox="0 0 320 264" role="img" aria-label="Spectrum Playworks Four-Quadrant Sensory Emblem and Wordmark">
+                  <use href="#sp-logo-stacked" />
+                </svg>
+              </div>
+
+              <!-- Four-Quadrant Legend Pills -->
+              <div class="grid grid-cols-2 gap-2.5 mt-7 pt-6 border-t border-brand-charcoal/8 text-left">
+                <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-tealLight/70">
+                  <span class="w-3 h-3 rounded-full bg-brand-teal shrink-0"></span>
+                  <span class="text-xs font-heading font-semibold text-brand-charcoal">Light • Glow Lab</span>
+                </div>
+                <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-goldLight/80">
+                  <span class="w-3 h-3 rounded-full bg-brand-gold shrink-0"></span>
+                  <span class="text-xs font-heading font-semibold text-brand-charcoal">Sound • Acoustic</span>
+                </div>
+                <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-slateLight/80">
+                  <span class="w-3 h-3 rounded-full bg-brand-slate shrink-0"></span>
+                  <span class="text-xs font-heading font-semibold text-brand-charcoal">Scent • Aroma Pod</span>
+                </div>
+                <div class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-coralLight/80">
+                  <span class="w-3 h-3 rounded-full bg-brand-coral shrink-0"></span>
+                  <span class="text-xs font-heading font-semibold text-brand-charcoal">Motion • Swing Core</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-brand-muted mt-4">
+                Target Corridor: I-17 / SR-51 / Loop 101 • North Phoenix, AZ
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE 6-ZONE SENSORY & CLINICAL EXPLORER WITH CAPACITY CAPS -->
+    <section id="zones" class="py-16 sm:py-24 bg-white border-y border-brand-charcoal/8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-brand-tealDark">2,700 Sq. Ft. Architectural Blueprint</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-brand-charcoal mt-2">
+              Six Purpose-Built Zones with Sensory-Safe Room Caps
+            </h2>
+            <p class="text-base sm:text-lg text-brand-muted mt-3 leading-relaxed">
+              Rather than one loud warehouse box, our 2,700 sq. ft. layout divides into six distinct rooms with posted comfort caps and 100% flush natural cork flooring—keeping sightlines clear and maintaining 100+ sq. ft. per person during open play.
+            </p>
+          </div>
+          <div class="bg-brand-cream px-4 py-3 rounded-2xl border border-brand-charcoal/10 text-xs text-brand-muted max-w-xs shrink-0">
+            <strong class="text-brand-charcoal block mb-0.5">Why Comfort Caps Matter</strong>
+            Building code allows ~55–70 people, but our booking system caps Open Play at <strong>10–12 kids</strong> so swings and sensory rooms stay calm.
+          </div>
+        </div>
+
+        <!-- Filterable Zone Tabs -->
+        <div class="flex flex-wrap gap-2.5 mt-8" role="group" aria-label="Filter Facility Zones">
+          <button type="button" data-zone-filter="all" class="zone-filter-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-brand-charcoal text-white transition-colors">
+            All Zones (2,700 sq. ft.)
+          </button>
+          <button type="button" data-zone-filter="active" class="zone-filter-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-brand-cream text-brand-charcoal hover:bg-brand-coralLight transition-colors">
+            Active Movement
+          </button>
+          <button type="button" data-zone-filter="sensory" class="zone-filter-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-brand-cream text-brand-charcoal hover:bg-brand-tealLight transition-colors">
+            Sensory Suites
+          </button>
+          <button type="button" data-zone-filter="clinical" class="zone-filter-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-brand-cream text-brand-charcoal hover:bg-brand-slateLight transition-colors">
+            Clinical &amp; Entry
+          </button>
+        </div>
+
+        <!-- 6 Zone Cards Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          <!-- Zone 1: Central Vestibular & Gross-Motor Core -->
+          <article data-zone-cat="active" class="zone-card calm-card rounded-3xl p-6 sm:p-7 bg-brand-cream border border-brand-charcoal/8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-brand-coralLight text-brand-coralDark flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </span>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-1 rounded-full bg-white text-xs font-heading font-semibold text-brand-charcoal border border-brand-charcoal/8">
+                    ~1,100 Sq. Ft.
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-brand-coralLight text-brand-coralDark text-[11px] font-heading font-bold">
+                    Cap: 6–8 kids + spotting adults
+                  </span>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-charcoal">
+                1. Central Vestibular &amp; Gross-Motor Core
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
+                Centered around a suspended commercial swing frame with 6-foot safety clearance zones, an indoor climbing wall with crash pit, and a cushioned gross-motor movement track.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-brand-charcoal/8 flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Suspended Swing Frame</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Climbing Wall &amp; Crash Pit</span>
+            </div>
+          </article>
+
+          <!-- Zone 2: The Glow Lab -->
+          <article data-zone-cat="sensory" class="zone-card calm-card rounded-3xl p-6 sm:p-7 bg-brand-cream border border-brand-charcoal/8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-brand-tealLight text-brand-tealDark flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                  </svg>
+                </span>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-1 rounded-full bg-white text-xs font-heading font-semibold text-brand-charcoal border border-brand-charcoal/8">
+                    230 Sq. Ft.
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-brand-tealLight text-brand-tealDark text-[11px] font-heading font-bold">
+                    Cap: 1 child + 1 adult/therapist
+                  </span>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-charcoal">
+                2. The Glow Lab
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
+                Enclosed blackout-sealed visual regulation darkroom featuring a 6-foot interactive LED bubble tube with acrylic mirrors, cascading fiber-optic curtain, responsive floor projections, and a dedicated glare-free visual rest alcove.
+              </p>
+
+              <!-- Architectural Concept Board -->
+              <figure class="pod-render" data-lightbox-src="images/glow-lab-id203.jpg" data-lightbox-caption="Glow Lab Sensory Pod — Sheet ID-203 (230 Sq. Ft. • Blackout Visual Darkroom • ADA Accessible)">
+                <img
+                  src="images/glow-lab-id203.jpg"
+                  alt="Architectural concept rendering of the 230 sq. ft. ADA-accessible Glow Lab Sensory Pod with 6-foot bubble tube, fiber-optic curtain, floor projection, and visual rest alcove"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>Concept Board • Sheet ID-203</span>
+                  <span class="font-heading font-semibold text-brand-tealDark">Click to zoom</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="mt-5 pt-4 border-t border-brand-charcoal/8 flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">6-Ft Bubble Tube &amp; Mirrors</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Visual Rest Alcove</span>
+            </div>
+          </article>
+
+          <!-- Zone 3: Acoustic Lounge -->
+          <article data-zone-cat="sensory" class="zone-card calm-card rounded-3xl p-6 sm:p-7 bg-brand-cream border border-brand-charcoal/8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-brand-goldLight text-brand-goldDark flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                  </svg>
+                </span>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-1 rounded-full bg-white text-xs font-heading font-semibold text-brand-charcoal border border-brand-charcoal/8">
+                    230 Sq. Ft.
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-brand-goldLight text-brand-goldDark text-[11px] font-heading font-bold">
+                    Cap: 1 child + 1 adult/therapist
+                  </span>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-charcoal">
+                3. Acoustic Lounge
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
+                Built with staggered-stud sound isolation and acoustic seals to contain low-frequency vibration—equipped with a vibroacoustic therapy lounger, suspended cocoon swing, and tactile wall-mounted instruments.
+              </p>
+
+              <!-- Architectural Concept Board -->
+              <figure class="pod-render" data-lightbox-src="images/acoustic-lounge-id202.jpg" data-lightbox-caption="Acoustic Lounge Sensory Pod — Sheet ID-202 (230 Sq. Ft. • Staggered-Stud Isolation • ADA Accessible)">
+                <img
+                  src="images/acoustic-lounge-id202.jpg"
+                  alt="Architectural concept rendering of the 230 sq. ft. ADA-accessible Acoustic Lounge Sensory Pod with vibroacoustic therapy lounger, cocoon swing, and tactile wall instruments"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>Concept Board • Sheet ID-202</span>
+                  <span class="font-heading font-semibold text-brand-tealDark">Click to zoom</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="mt-5 pt-4 border-t border-brand-charcoal/8 flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Vibroacoustic Lounger</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Staggered-Stud Isolation</span>
+            </div>
+          </article>
+
+          <!-- Zone 4: Aroma & Regulation Pod -->
+          <article data-zone-cat="sensory" class="zone-card calm-card rounded-3xl p-6 sm:p-7 bg-brand-cream border border-brand-charcoal/8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-brand-slateLight text-brand-slateDark flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </span>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-1 rounded-full bg-white text-xs font-heading font-semibold text-brand-charcoal border border-brand-charcoal/8">
+                    200 Sq. Ft.
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-brand-slateLight text-brand-slateDark text-[11px] font-heading font-bold">
+                    Cap: 1 child + 1 adult/therapist
+                  </span>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-charcoal">
+                4. Aroma &amp; Regulation Pod
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
+                Dedicated calm-down and olfactory regulation suite engineered with a dedicated negative-pressure exhaust system so scents never drift into the hallway—complete with sensory glider rocker, hydration station, and glare-free uplit LED cove lighting.
+              </p>
+
+              <!-- Architectural Concept Board -->
+              <figure class="pod-render" data-lightbox-src="images/aroma-pod-id201.jpg" data-lightbox-caption="Aroma & Regulation Sensory Pod — Sheet ID-201 (200 Sq. Ft. • Negative-Pressure Exhaust • ADA Accessible)">
+                <img
+                  src="images/aroma-pod-id201.jpg"
+                  alt="Architectural concept rendering of the 200 sq. ft. ADA-accessible Aroma and Regulation Sensory Pod with sensory glider rocker, aromatherapy station, and built-in hydration station"
+                  loading="lazy"
+                />
+                <figcaption>
+                  <span>Concept Board • Sheet ID-201</span>
+                  <span class="font-heading font-semibold text-brand-tealDark">Click to zoom</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="mt-5 pt-4 border-t border-brand-charcoal/8 flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Negative-Pressure Exhaust</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Glider &amp; Hydration Station</span>
+            </div>
+          </article>
+
+          <!-- Zone 5: Tactile & Fine-Motor Alcove -->
+          <article data-zone-cat="active" class="zone-card calm-card rounded-3xl p-6 sm:p-7 bg-brand-cream border border-brand-charcoal/8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-brand-coralLight text-brand-coralDark flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+                  </svg>
+                </span>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-1 rounded-full bg-white text-xs font-heading font-semibold text-brand-charcoal border border-brand-charcoal/8">
+                    ~340 Sq. Ft.
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-brand-coralLight text-brand-coralDark text-[11px] font-heading font-bold">
+                    Cap: 3–4 kids
+                  </span>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-charcoal">
+                5. Tactile &amp; Fine-Motor Alcove
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
+                Semi-enclosed off the main play floor with clear supervision sightlines—housing recessed sensory bins, textured wall boards, and seated fine-motor therapy stations.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-brand-charcoal/8 flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Recessed Sensory Bins</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Textured Wall Boards</span>
+            </div>
+          </article>
+
+          <!-- Zone 6: Airlock Entry & Dual HIPAA Charting Pods -->
+          <article data-zone-cat="clinical" class="zone-card calm-card rounded-3xl p-6 sm:p-7 bg-brand-cream border border-brand-charcoal/8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-4">
+                <span class="w-12 h-12 rounded-2xl bg-brand-slateLight text-brand-slateDark flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v
