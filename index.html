@@ -54,11 +54,17 @@
 
   <style>
     /* Sensory-calm base styling: warm cream backdrop, clean geometry, zero jarring flashes */
-    body {
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: #FAF9F6;
       color: #2C353D;
       font-family: 'Jost', 'Outfit', sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+
+    section[id] {
+      scroll-margin-top: 6.5rem;
     }
 
     h1, h2, h3, h4, .font-heading {
@@ -103,7 +109,7 @@
       object-fit: contain;
     }
     .pod-render figcaption {
-      padding: 0.5rem 0.75rem;
+      padding: 0.55rem 0.75rem;
       font-size: 0.75rem;
       color: #58636D;
       background: #FAF9F6;
@@ -148,17 +154,12 @@
       <g id="sp-emblem-icon">
         <g clip-path="url(#emblem-rounded-clip)">
           <!-- Base Quadrant Backgrounds -->
-          <!-- Top-Left: Soft Pastel Teal (#7EC4B6) -->
           <rect x="4" y="4" width="56" height="56" fill="#7EC4B6" />
-          <!-- Top-Right: Muted Warm Gold (#D4B44C) -->
           <rect x="60" y="4" width="56" height="56" fill="#D4B44C" />
-          <!-- Bottom-Left: Dusty Slate Blue (#6E8191) -->
           <rect x="4" y="60" width="56" height="56" fill="#6E8191" />
-          <!-- Bottom-Right: Warm Coral Orange (#EB7A53) -->
           <rect x="60" y="60" width="56" height="56" fill="#EB7A53" />
 
-          <!-- Outer Ring Quadrant Graphics -->
-          <!-- Top-Left Outer: Sun / Light Rays radiating from center -->
+          <!-- Top-Left Outer: Sun / Light Rays -->
           <g fill="#FFFFFF" opacity="0.28">
             <polygon points="56,56 12,18 22,10" />
             <polygon points="56,56 30,6 42,4" />
@@ -191,7 +192,6 @@
           </g>
 
           <!-- Inner Circle Quadrant Icons -->
-          <!-- Top-Left Inner: Small Sun Icon -->
           <g transform="translate(45, 45)" fill="#FFFFFF" stroke="#FFFFFF" opacity="0.88">
             <circle cx="0" cy="0" r="3.6" stroke="none" />
             <line x1="0" y1="-7.5" x2="0" y2="-5.4" stroke-width="1.6" stroke-linecap="round" />
@@ -204,7 +204,6 @@
             <line x1="3.8" y1="-3.8" x2="5.3" y2="-5.3" stroke-width="1.5" stroke-linecap="round" />
           </g>
 
-          <!-- Top-Right Inner: Speaker & Music Note Icon -->
           <g transform="translate(74, 45)" fill="#FFFFFF" opacity="0.88">
             <polygon points="-7,-2.5 -4,-2.5 -1,-5.5 -1,5.5 -4,2.5 -7,2.5" />
             <path d="M1.5,-3 C3,-1.5 3,1.5 1.5,3" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
@@ -212,14 +211,12 @@
             <path d="M7,3.5 L7,-3.5 L10,-2.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </g>
 
-          <!-- Bottom-Left Inner: Botanical / Leaf Icon -->
           <g transform="translate(45, 75)" fill="#FFFFFF" opacity="0.88">
             <path d="M0,5 C-5,4 -7,0 -6,-4 C-2,-4 0,-1 0,5 Z" />
             <path d="M0,5 C5,4 7,0 6,-4 C2,-4 0,-1 0,5 Z" />
             <path d="M0,2 C-2,-2 0,-6 0,-7 C0,-6 2,-2 0,2 Z" />
           </g>
 
-          <!-- Bottom-Right Inner: Active / Running Child Figure Icon -->
           <g transform="translate(74, 75)" fill="#FFFFFF" stroke="#FFFFFF" opacity="0.9">
             <circle cx="1.5" cy="-5.5" r="2.1" stroke="none" />
             <path d="M-4,-2 L0.5,-2.5 L4.5,-4.5 M0.5,-2.5 L-1,2 L-4.5,5.5 M-1,2 L3,3.5 L4,7" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -235,7 +232,7 @@
         </g>
       </g>
 
-      <!-- 2. STACKED WORDMARK TYPOGRAPHY (Bold "Spectrum" + Regular "Playworks" with Clean 'p' Descender Clearance) -->
+      <!-- 2. STACKED WORDMARK TYPOGRAPHY -->
       <g id="sp-stacked-wordmark">
         <text x="160" y="64"
               text-anchor="middle"
@@ -253,13 +250,13 @@
               fill="currentColor">Playworks</text>
       </g>
 
-      <!-- 3. HORIZONTAL LOCKUP (Emblem Left + Stacked Wordmark Right) -->
+      <!-- 3. HORIZONTAL LOCKUP -->
       <g id="sp-logo-horizontal">
         <use href="#sp-emblem-icon" x="0" y="8" />
         <use href="#sp-stacked-wordmark" x="118" y="8" />
       </g>
 
-      <!-- 4. VERTICAL CENTERED LOCKUP (Emblem Top + Stacked Wordmark Bottom) -->
+      <!-- 4. VERTICAL CENTERED LOCKUP -->
       <g id="sp-logo-stacked">
         <use href="#sp-emblem-icon" x="100" y="4" />
         <use href="#sp-stacked-wordmark" x="0" y="136" />
@@ -268,33 +265,36 @@
   </svg>
 
   <!-- 1. STICKY HEADER -->
-  <header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur-md border-b border-brand-charcoal/10">
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-charcoal/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 sm:h-24">
-        <!-- Brand Logo Lockup (Exact Inline SVG) -->
-        <a href="#" class="flex items-center group focus:outline-none text-brand-wordmark" aria-label="Spectrum Playworks Home">
-          <svg class="h-14 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]" viewBox="0 0 432 136" role="img" aria-label="Spectrum Playworks Logo">
+      <div class="flex items-center justify-between h-20 sm:h-24 gap-2">
+        <!-- Brand Logo Lockup -->
+        <a href="#" class="flex items-center group focus:outline-none text-brand-wordmark shrink-0" aria-label="Spectrum Playworks Home">
+          <svg class="h-12 sm:h-16 w-auto transition-transform duration-200 group-hover:scale-[1.02]" viewBox="0 0 432 136" role="img" aria-label="Spectrum Playworks Logo">
             <use href="#sp-logo-horizontal" />
           </svg>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-brand-charcoal/85">
-          <a href="#zones" class="hover:text-brand-tealDark transition-colors py-2">Zones</a>
-          <a href="#clinicians" class="hover:text-brand-tealDark transition-colors py-2">Memberships</a>
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-brand-charcoal/85" aria-label="Main Navigation">
+          <a href="#zones" class="hover:text-brand-tealDark transition-colors py-2">6 Zones &amp; Caps</a>
+          <a href="#clinicians" class="hover:text-brand-tealDark transition-colors py-2">Clinicians</a>
           <a href="#reset-passes" class="hover:text-brand-tealDark transition-colors py-2">Reset Passes</a>
           <a href="#schedule" class="hover:text-brand-tealDark transition-colors py-2">Schedule &amp; Caps</a>
           <a href="#faq" class="hover:text-brand-tealDark transition-colors py-2">FAQ</a>
         </nav>
 
         <!-- Primary CTA & Mobile Menu Toggle -->
-        <div class="flex items-center gap-3">
-          <a href="#prelaunch" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-brand-charcoal text-white font-heading font-semibold text-xs sm:text-sm hover:bg-brand-slateDark transition-colors shadow-sm">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="#prelaunch" class="inline-flex items-center justify-center px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-brand-charcoal text-white font-heading font-semibold text-xs sm:text-sm hover:bg-brand-slateDark transition-colors shadow-sm whitespace-nowrap">
             Join Waitlist / LOI
           </a>
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" class="lg:hidden p-3 rounded-xl border border-brand-charcoal/15 text-brand-charcoal hover:bg-white">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle Navigation Menu" class="lg:hidden p-2.5 rounded-xl border border-brand-charcoal/15 text-brand-charcoal bg-white hover:bg-brand-tealLight transition-colors">
+            <svg id="mobile-menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="mobile-menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -302,32 +302,32 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-brand-charcoal/10 px-4 pt-3 pb-6 space-y-2">
-      <a href="#zones" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Zones &amp; Room Caps</a>
+    <nav id="mobile-menu" class="hidden lg:hidden bg-white border-b border-brand-charcoal/10 px-4 pt-3 pb-6 space-y-1.5 shadow-lg" aria-label="Mobile Navigation">
+      <a href="#zones" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">6 Zones &amp; Room Caps</a>
       <a href="#clinicians" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Clinician Memberships</a>
-      <a href="#reset-passes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">15-Min Reset Passes</a>
+      <a href="#reset-passes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">15-Min Sensory Reset Passes</a>
       <a href="#schedule" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Schedule &amp; Capacity Caps</a>
       <a href="#faq" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-brand-charcoal hover:bg-brand-tealLight">Sensory-Safe Capacity &amp; Parent FAQ</a>
-      <a href="#prelaunch" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold bg-brand-tealLight text-brand-tealDark">Join Waitlist / LOI</a>
-    </div>
+      <a href="#prelaunch" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold bg-brand-tealLight text-brand-tealDark">Join Waitlist / Clinician LOI</a>
+    </nav>
   </header>
 
   <main>
-    <!-- 2. DUAL-AUDIENCE HERO SECTION (NORTH PHOENIX, AZ) -->
-    <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+    <!-- 2. DUAL-AUDIENCE HERO SECTION -->
+    <section class="relative pt-8 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- North Phoenix Facility Overview Badge Strip -->
         <div class="flex flex-wrap items-center gap-2.5 mb-7">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-charcoal/10 text-xs sm:text-sm font-medium text-brand-charcoal shadow-xs">
-            <span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-brand-charcoal/10 text-xs sm:text-sm font-medium text-brand-charcoal shadow-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-brand-teal shrink-0"></span>
             North Phoenix, AZ • 2,700 Sq. Ft. | Smart-Lock Access | Strict Capacity Caps
           </span>
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-goldLight border border-brand-gold/30 text-xs sm:text-sm font-medium text-brand-charcoal">
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-goldLight border border-brand-gold/30 text-xs sm:text-sm font-medium text-brand-charcoal">
             Founded by a Phoenix Autism Educator
           </span>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Column: Interactive Audience Toggle & Dynamic Content -->
           <div class="lg:col-span-7 space-y-6">
             <!-- Audience Switcher Toggle -->
@@ -347,7 +347,7 @@
               <h1 class="font-heading font-bold text-3xl sm:text-5xl text-brand-charcoal leading-[1.13]">
                 Clinical Sensory Gym Access in North Phoenix—Without a Commercial Lease.
               </h1>
-              <p class="text-lg sm:text-xl text-brand-muted leading-relaxed max-w-2xl">
+              <p class="text-base sm:text-xl text-brand-muted leading-relaxed max-w-2xl">
                 Designed specifically for independent and mobile <strong class="text-brand-charcoal font-semibold">OTs, PTs, BCBAs, and SLPs</strong>. Book smart-lock daytime access (<strong class="text-brand-charcoal font-semibold">Mon–Fri, 8:00 AM – 3:00 PM</strong>) capped at just <strong class="text-brand-charcoal font-semibold">5–6 active sessions at once</strong> (~450–540 sq. ft. per pair) plus dual HIPAA charting pods.
               </p>
 
@@ -385,7 +385,7 @@
               <h1 class="font-heading font-bold text-3xl sm:text-5xl text-brand-charcoal leading-[1.13]">
                 A Judgment-Free Sensory Gym Where North Phoenix Kids Belong.
               </h1>
-              <p class="text-lg sm:text-xl text-brand-muted leading-relaxed max-w-2xl">
+              <p class="text-base sm:text-xl text-brand-muted leading-relaxed max-w-2xl">
                 Built by a local autism educator with strict, sensory-safe crowd limits (<strong class="text-brand-charcoal font-semibold">10–12 kids max for Open Play</strong>; <strong class="text-brand-charcoal font-semibold">6–7 kids max for Sunday Quiet Hours</strong>). Stop in for a <strong class="text-brand-charcoal font-semibold">15-Minute Sensory Reset Pass ($6–$7)</strong> or 2-hour open play.
               </p>
 
@@ -421,10 +421,9 @@
 
           <!-- Right Column: Large Crisp Stacked SVG Brand Badge Card -->
           <div class="lg:col-span-5">
-            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-brand-charcoal/10 shadow-soft text-center">
-              <!-- Exact Stacked Brand Mark -->
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-brand-charcoal/10 shadow-soft text-center">
               <div class="flex justify-center text-brand-wordmark">
-                <svg class="w-56 sm:w-64 h-auto" viewBox="0 0 320 264" role="img" aria-label="Spectrum Playworks Four-Quadrant Sensory Emblem and Wordmark">
+                <svg class="w-48 sm:w-64 h-auto" viewBox="0 0 320 264" role="img" aria-label="Spectrum Playworks Four-Quadrant Sensory Emblem and Wordmark">
                   <use href="#sp-logo-stacked" />
                 </svg>
               </div>
@@ -468,7 +467,7 @@
               Six Purpose-Built Zones with Sensory-Safe Room Caps
             </h2>
             <p class="text-base sm:text-lg text-brand-muted mt-3 leading-relaxed">
-              Rather than one loud warehouse box, our 2,700 sq. ft. layout divides into six distinct rooms with posted comfort caps and 100% flush natural cork flooring—keeping sightlines clear and maintaining 100+ sq. ft. per person during open play.
+              Rather than one loud warehouse box, our 2,700 sq. ft. layout divides into six distinct zones with posted comfort caps and 100% flush natural cork flooring—keeping sightlines clear and maintaining 100+ sq. ft. per person during open play.
             </p>
           </div>
           <div class="bg-brand-cream px-4 py-3 rounded-2xl border border-brand-charcoal/10 text-xs text-brand-muted max-w-xs shrink-0">
@@ -489,7 +488,7 @@
             Sensory Suites
           </button>
           <button type="button" data-zone-filter="clinical" class="zone-filter-btn px-4 py-2.5 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-brand-cream text-brand-charcoal hover:bg-brand-slateLight transition-colors">
-            Clinical &amp; Entry
+            Clinical &amp; HIPAA Charting
           </button>
         </div>
 
@@ -552,7 +551,7 @@
               </p>
 
               <!-- Architectural Concept Board -->
-              <figure class="pod-render" data-lightbox-src="images/imagesglow-lab-id203.jpeg" data-lightbox-caption="Glow Lab Sensory Pod — Sheet ID-203 (230 Sq. Ft. • Blackout Visual Darkroom • ADA Accessible)">
+              <figure class="pod-render" tabindex="0" role="button" aria-label="Zoom Glow Lab Concept Board Sheet ID-203" data-lightbox-src="images/imagesglow-lab-id203.jpeg" data-lightbox-caption="Glow Lab Sensory Pod — Sheet ID-203 (230 Sq. Ft. • Blackout Visual Darkroom • ADA Accessible)">
                 <img
                   src="images/imagesglow-lab-id203.jpeg"
                   alt="Architectural concept rendering of the 230 sq. ft. ADA-accessible Glow Lab Sensory Pod with 6-foot bubble tube, fiber-optic curtain, floor projection, and visual rest alcove"
@@ -560,7 +559,7 @@
                 />
                 <figcaption>
                   <span>Concept Board • Sheet ID-203</span>
-                  <span class="font-heading font-semibold text-brand-tealDark">Click to zoom</span>
+                  <span class="font-heading font-semibold text-brand-tealDark">Tap / Click to zoom</span>
                 </figcaption>
               </figure>
             </div>
@@ -592,25 +591,25 @@
                 3. Acoustic Lounge
               </h3>
               <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
-                Built with staggered-stud sound isolation and acoustic seals to contain low-frequency vibration—equipped with a vibroacoustic therapy lounger, suspended cocoon swing, and tactile wall-mounted instruments.
+                Built with staggered-stud sound isolation and acoustic seals to contain low-frequency vibration—equipped with a vibroacoustic therapy lounger, floor-standing sensory egg chair pod, and tactile wall-mounted instruments.
               </p>
 
               <!-- Architectural Concept Board -->
-              <figure class="pod-render" data-lightbox-src="images/imagesacoustic-lounge-id202.jpeg" data-lightbox-caption="Acoustic Lounge Sensory Pod — Sheet ID-202 (230 Sq. Ft. • Staggered-Stud Isolation • ADA Accessible)">
+              <figure class="pod-render" tabindex="0" role="button" aria-label="Zoom Acoustic Lounge Concept Board Sheet ID-202" data-lightbox-src="images/imagesacoustic-lounge-id202.jpeg" data-lightbox-caption="Acoustic Lounge Sensory Pod — Sheet ID-202 (230 Sq. Ft. • Staggered-Stud Isolation • ADA Accessible)">
                 <img
                   src="images/imagesacoustic-lounge-id202.jpeg"
-                  alt="Architectural concept rendering of the 230 sq. ft. ADA-accessible Acoustic Lounge Sensory Pod with vibroacoustic therapy lounger, cocoon swing, and tactile wall instruments"
+                  alt="Architectural concept rendering of the 230 sq. ft. ADA-accessible Acoustic Lounge Sensory Pod with vibroacoustic therapy lounger, floor-standing sensory egg chair, and tactile wall instruments"
                   loading="lazy"
                 />
                 <figcaption>
                   <span>Concept Board • Sheet ID-202</span>
-                  <span class="font-heading font-semibold text-brand-tealDark">Click to zoom</span>
+                  <span class="font-heading font-semibold text-brand-tealDark">Tap / Click to zoom</span>
                 </figcaption>
               </figure>
             </div>
             <div class="mt-5 pt-4 border-t border-brand-charcoal/8 flex flex-wrap gap-2">
               <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Vibroacoustic Lounger</span>
-              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Staggered-Stud Isolation</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Floor-Standing Egg Pod</span>
             </div>
           </article>
 
@@ -640,7 +639,7 @@
               </p>
 
               <!-- Architectural Concept Board -->
-              <figure class="pod-render" data-lightbox-src="images/imagesaroma-pod-id201.jpeg" data-lightbox-caption="Aroma & Regulation Sensory Pod — Sheet ID-201 (200 Sq. Ft. • Negative-Pressure Exhaust • ADA Accessible)">
+              <figure class="pod-render" tabindex="0" role="button" aria-label="Zoom Aroma & Regulation Pod Concept Board Sheet ID-201" data-lightbox-src="images/imagesaroma-pod-id201.jpeg" data-lightbox-caption="Aroma & Regulation Sensory Pod — Sheet ID-201 (200 Sq. Ft. • Negative-Pressure Exhaust • ADA Accessible)">
                 <img
                   src="images/imagesaroma-pod-id201.jpeg"
                   alt="Architectural concept rendering of the 200 sq. ft. ADA-accessible Aroma and Regulation Sensory Pod with sensory glider rocker, aromatherapy station, and built-in hydration station"
@@ -648,7 +647,7 @@
                 />
                 <figcaption>
                   <span>Concept Board • Sheet ID-201</span>
-                  <span class="font-heading font-semibold text-brand-tealDark">Click to zoom</span>
+                  <span class="font-heading font-semibold text-brand-tealDark">Tap / Click to zoom</span>
                 </figcaption>
               </figure>
             </div>
@@ -689,10 +688,821 @@
             </div>
           </article>
 
-          <!-- Zone 6: Airlock Entry & Dual HIPAA Charting Pods -->
+          <!-- Zone 6: Dual HIPAA Charting / Consult Pods & Safety Airlock -->
           <article data-zone-cat="clinical" class="zone-card calm-card rounded-3xl p-6 sm:p-7 bg-brand-cream border border-brand-charcoal/8 flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2 mb-4">
                 <span class="w-12 h-12 rounded-2xl bg-brand-slateLight text-brand-slateDark flex items-center justify-center shrink-0">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </span>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-1 rounded-full bg-white text-xs font-heading font-semibold text-brand-charcoal border border-brand-charcoal/8">
+                    130 Sq. Ft. (5% of Facility)
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-brand-slateLight text-brand-slateDark text-[11px] font-heading font-bold">
+                    Two 6.5' × 10' Private Pods
+                  </span>
+                </div>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-brand-charcoal">
+                6. Dual HIPAA Charting / Consult Pods
+              </h3>
+              <p class="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
+                Two private 6.5' × 10' sound-insulated rooms (Front Right) positioned right off the entry corridor so related service professionals can step directly from play to confidential charting and parent debriefings—fitted with narrow vertical door glazing for safety visibility without exposing laptop screens.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-brand-charcoal/8 flex flex-wrap gap-2">
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Sound-Insulated Parent Debrief</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-charcoal/80">Screen-Shielded Door Glazing</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLINICIAN B2B ACCESS & FOUNDING MEMBERSHIP TIERS -->
+    <section id="clinicians" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-brand-tealDark">B2B Clinical Practice Infrastructure</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-brand-charcoal mt-2">
+              Daytime Clinical Access for OTs, PTs, BCBAs &amp; SLPs
+            </h2>
+            <p class="text-base sm:text-lg text-brand-muted mt-3 leading-relaxed">
+              Dedicated clinical hours run <strong class="text-brand-charcoal">Monday – Friday, 8:00 AM – 3:00 PM</strong>, strictly capped at <strong class="text-brand-charcoal">5–6 active clinician-client pairs</strong> (~450–540 sq. ft. per pair) with smart-lock PIN access and dual HIPAA charting pods.
+            </p>
+          </div>
+          <div class="bg-brand-tealLight border border-brand-teal/40 rounded-2xl px-5 py-4 text-sm text-brand-charcoal max-w-md">
+            <strong class="font-heading font-bold block text-brand-tealDark">Founding Rate Lock Guarantee</strong>
+            Submit a non-binding Letter of Intent (LOI) prior to lease signing to lock Founding Member rates for your first 12 months.
+          </div>
+        </div>
+
+        <!-- 3 Membership Tier Cards -->
+        <div class="grid lg:grid-cols-3 gap-6 mt-10">
+          <!-- Tier 1: Flex Clinician -->
+          <div class="calm-card rounded-3xl bg-white p-7 sm:p-8 border border-brand-charcoal/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-heading font-bold uppercase tracking-wider text-brand-slateDark">Tier 1 • Mobile / Part-Time</span>
+                <span class="px-3 py-1 rounded-full bg-brand-slateLight text-brand-slateDark text-xs font-semibold">Founding Rate</span>
+              </div>
+              <h3 class="font-heading font-bold text-2xl text-brand-charcoal mt-3">Flex Clinician</h3>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="font-heading font-bold text-4xl text-brand-charcoal">$250</span>
+                <span class="text-sm text-brand-muted">/ month</span>
+              </div>
+              <p class="text-xs text-brand-muted mt-1">Standard Post-Launch Rate: $300/mo</p>
+
+              <ul class="space-y-3 mt-6 pt-6 border-t border-brand-charcoal/8 text-sm text-brand-charcoal">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span><strong>12 hours/month</strong> of smart-lock clinical floor access</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Full access to Glow Lab, Acoustic Lounge &amp; Aroma Pod</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Drop-in access to soundproof HIPAA charting pods</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Additional hours at $22/hr</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#prelaunch" onclick="selectLoiTier('Flex Clinician ($250/mo - 12 hrs)')" class="mt-8 block w-full text-center py-3.5 px-5 rounded-xl border border-brand-charcoal/20 text-brand-charcoal font-heading font-semibold text-sm hover:bg-brand-charcoal hover:text-white transition-colors">
+              Reserve Flex Founding Rate
+            </a>
+          </div>
+
+          <!-- Tier 2: Core Practice (Highlighted) -->
+          <div class="calm-card rounded-3xl bg-white p-7 sm:p-8 border-2 border-brand-teal shadow-soft relative flex flex-col justify-between">
+            <div class="absolute -top-3.5 left-7 px-3.5 py-1 rounded-full bg-brand-teal text-brand-charcoal font-heading font-bold text-xs shadow-xs">
+              Most Popular • Founding Lock
+            </div>
+            <div>
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-heading font-bold uppercase tracking-wider text-brand-tealDark">Tier 2 • Growing Caseload</span>
+                <span class="px-3 py-1 rounded-full bg-brand-tealLight text-brand-tealDark text-xs font-semibold">Save $900/yr</span>
+              </div>
+              <h3 class="font-heading font-bold text-2xl text-brand-charcoal mt-3">Core Practice</h3>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="font-heading font-bold text-4xl text-brand-charcoal">$475</span>
+                <span class="text-sm text-brand-muted">/ month</span>
+              </div>
+              <p class="text-xs text-brand-muted mt-1">Standard Post-Launch Rate: $550/mo</p>
+
+              <ul class="space-y-3 mt-6 pt-6 border-t border-brand-charcoal/8 text-sm text-brand-charcoal">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span><strong>25 hours/month</strong> of smart-lock clinical floor access</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Priority advance booking on Sensory Suites</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Dedicated locked equipment cubby on-site</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Directory listing on Spectrum Playworks Clinician Network</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#prelaunch" onclick="selectLoiTier('Core Practice ($475/mo - 25 hrs)')" class="mt-8 block w-full text-center py-3.5 px-5 rounded-xl bg-brand-teal text-brand-charcoal font-heading font-bold text-sm hover:bg-brand-tealDark hover:text-white transition-colors">
+              Reserve Core Founding Rate
+            </a>
+          </div>
+
+          <!-- Tier 3: Full Clinic Anchor -->
+          <div class="calm-card rounded-3xl bg-white p-7 sm:p-8 border border-brand-charcoal/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-heading font-bold uppercase tracking-wider text-brand-goldDark">Tier 3 • Full-Time Practice</span>
+                <span class="px-3 py-1 rounded-full bg-brand-goldLight text-brand-goldDark text-xs font-semibold">Founding Rate</span>
+              </div>
+              <h3 class="font-heading font-bold text-2xl text-brand-charcoal mt-3">Full Clinic Anchor</h3>
+              <div class="mt-4 flex items-baseline gap-2">
+                <span class="font-heading font-bold text-4xl text-brand-charcoal">$850</span>
+                <span class="text-sm text-brand-muted">/ month</span>
+              </div>
+              <p class="text-xs text-brand-muted mt-1">Standard Post-Launch Rate: $975/mo</p>
+
+              <ul class="space-y-3 mt-6 pt-6 border-t border-brand-charcoal/8 text-sm text-brand-charcoal">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span><strong>50 hours/month</strong> of smart-lock clinical floor access</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Recurring weekly time-block lock (same days/times)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Large locked gear locker + priority HIPAA pod booking</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-brand-tealDark font-bold">✓</span>
+                  <span>Featured North Phoenix Provider spotlight</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#prelaunch" onclick="selectLoiTier('Full Clinic Anchor ($850/mo - 50 hrs)')" class="mt-8 block w-full text-center py-3.5 px-5 rounded-xl border border-brand-charcoal/20 text-brand-charcoal font-heading font-semibold text-sm hover:bg-brand-charcoal hover:text-white transition-colors">
+              Reserve Anchor Founding Rate
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 15-MINUTE SENSORY RESET PASSES & FAMILY ACCESS -->
+    <section id="reset-passes" class="py-16 sm:py-24 bg-white border-y border-brand-charcoal/8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-heading font-bold uppercase tracking-widest text-brand-coralDark">Quick-Stop Regulation for North Phoenix Families</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-brand-charcoal">
+              15-Minute Sensory Reset Passes
+            </h2>
+            <p class="text-base sm:text-lg text-brand-muted leading-relaxed">
+              Sometimes a child doesn't need a two-hour outing—they need <strong class="text-brand-charcoal">15 calm, judgment-free minutes</strong> in a sensory pod after school, before a medical appointment, or when a trip down Bell Road or Tatum Boulevard gets overwhelming.
+            </p>
+            <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+              Reserve a private 15-minute slot in <strong class="text-brand-charcoal">The Glow Lab</strong>, <strong class="text-brand-charcoal">Acoustic Lounge</strong>, or <strong class="text-brand-charcoal">Aroma &amp; Regulation Pod</strong>—or combine a Reset Pass with our 2-hour Open Play blocks.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-3.5 pt-2">
+              <div class="rounded-2xl p-4 bg-brand-cream border border-brand-charcoal/10">
+                <span class="text-xs font-heading font-bold uppercase text-brand-muted">Single Drop-In</span>
+                <p class="font-heading font-bold text-2xl text-brand-charcoal mt-1">$7</p>
+                <p class="text-xs text-brand-muted mt-1">One 15-min private pod reset</p>
+              </div>
+              <div class="rounded-2xl p-4 bg-brand-coralLight border border-brand-coral/30">
+                <span class="text-xs font-heading font-bold uppercase text-brand-coralDark">5-Reset Bundle</span>
+                <p class="font-heading font-bold text-2xl text-brand-charcoal mt-1">$30 <span class="text-xs font-normal text-brand-muted">($6/ea)</span></p>
+                <p class="text-xs text-brand-muted mt-1">Never expires • Share across siblings</p>
+              </div>
+              <div class="rounded-2xl p-4 bg-brand-tealLight border border-brand-teal/40">
+                <span class="text-xs font-heading font-bold uppercase text-brand-tealDark">Unlimited Monthly</span>
+                <p class="font-heading font-bold text-2xl text-brand-charcoal mt-1">$39<span class="text-xs font-normal text-brand-muted">/mo</span></p>
+                <p class="text-xs text-brand-muted mt-1">Up to one 15-min reset per day</p>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="#prelaunch" onclick="switchPortalTab('family')" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-brand-coral text-white font-heading font-bold text-sm hover:bg-brand-coralDark transition-colors">
+                Join Family Waitlist for Reset Passes
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-brand-cream p-6 sm:p-8 border border-brand-charcoal/10 space-y-5">
+              <h3 class="font-heading font-bold text-xl text-brand-charcoal">
+                How a 15-Minute Sensory Reset Works
+              </h3>
+              <ol class="space-y-4 text-sm text-brand-charcoal">
+                <li class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-full bg-brand-charcoal text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div>
+                    <strong class="block font-heading font-semibold">Tap to Claim an Open Pod Window</strong>
+                    <span class="text-brand-muted">Check real-time availability on your phone and reserve a 15-minute slot in Glow Lab, Acoustic Lounge, or Aroma Pod.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-full bg-brand-charcoal text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div>
+                    <strong class="block font-heading font-semibold">Enter Through Our Elopement-Safe Airlock</strong>
+                    <span class="text-brand-muted">Step straight into a calm, double-door vestibule with zero front-desk waiting lines or loud lobby music.</span>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span class="w-7 h-7 rounded-full bg-brand-charcoal text-white font-heading font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <div>
+                    <strong class="block font-heading font-semibold">Decompress in a Strictly 1-Family Suite</strong>
+                    <span class="text-brand-muted">Sensory suites are capped at 1 child + 1 parent/caregiver at a time—with a 5-minute sanitation buffer between bookings.</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SCHEDULE & STRICT SENSORY-SAFE CAPACITY CAPS -->
+    <section id="schedule" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="text-xs font-heading font-bold uppercase tracking-widest text-brand-tealDark">Predictable Daily Rhythm</span>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-brand-charcoal mt-2">
+            Weekly Operating Schedule &amp; Capacity Caps
+          </h2>
+          <p class="text-base sm:text-lg text-brand-muted mt-3 leading-relaxed">
+            Every block is intentionally separated so clinical therapy sessions and family open-play sessions never collide—and crowd sizes stay a fraction of commercial play-place limits.
+          </p>
+        </div>
+
+        <div class="mt-8 bg-white rounded-3xl border border-brand-charcoal/10 shadow-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="bg-brand-charcoal text-white text-xs font-heading uppercase tracking-wider">
+                  <th class="py-4 px-5">Days</th>
+                  <th class="py-4 px-5">Time Window</th>
+                  <th class="py-4 px-5">Session Mode</th>
+                  <th class="py-4 px-5">Hard Capacity Cap</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-brand-charcoal/8 text-sm">
+                <tr class="hover:bg-brand-tealLight/30 transition-colors">
+                  <td class="py-4 px-5 font-heading font-semibold text-brand-charcoal">Mon – Fri</td>
+                  <td class="py-4 px-5 text-brand-muted">8:00 AM – 3:00 PM</td>
+                  <td class="py-4 px-5">
+                    <span class="inline-flex items-center gap-2 font-medium text-brand-tealDark">
+                      <span class="w-2.5 h-2.5 rounded-full bg-brand-teal"></span>
+                      Clinical Therapy &amp; Charting Block
+                    </span>
+                  </td>
+                  <td class="py-4 px-5 font-medium text-brand-charcoal">5–6 clinician-client pairs max (~450–540 sq. ft./pair)</td>
+                </tr>
+                <tr class="hover:bg-brand-coralLight/30 transition-colors">
+                  <td class="py-4 px-5 font-heading font-semibold text-brand-charcoal">Mon – Fri</td>
+                  <td class="py-4 px-5 text-brand-muted">3:30 PM – 7:30 PM</td>
+                  <td class="py-4 px-5">
+                    <span class="inline-flex items-center gap-2 font-medium text-brand-coralDark">
+                      <span class="w-2.5 h-2.5 rounded-full bg-brand-coral"></span>
+                      After-School Open Play &amp; Reset Passes
+                    </span>
+                  </td>
+                  <td class="py-4 px-5 font-medium text-brand-charcoal">10–12 kids max (100+ sq. ft. per person)</td>
+                </tr>
+                <tr class="hover:bg-brand-coralLight/30 transition-colors">
+                  <td class="py-4 px-5 font-heading font-semibold text-brand-charcoal">Saturday</td>
+                  <td class="py-4 px-5 text-brand-muted">9:00 AM – 6:00 PM</td>
+                  <td class="py-4 px-5">
+                    <span class="inline-flex items-center gap-2 font-medium text-brand-coralDark">
+                      <span class="w-2.5 h-2.5 rounded-full bg-brand-coral"></span>
+                      Weekend Capped Open Play (2-Hr Blocks)
+                    </span>
+                  </td>
+                  <td class="py-4 px-5 font-medium text-brand-charcoal">10–12 kids max per 2-hour block</td>
+                </tr>
+                <tr class="hover:bg-brand-goldLight/40 transition-colors">
+                  <td class="py-4 px-5 font-heading font-semibold text-brand-charcoal">Sunday</td>
+                  <td class="py-4 px-5 text-brand-muted">9:00 AM – 1:00 PM</td>
+                  <td class="py-4 px-5">
+                    <span class="inline-flex items-center gap-2 font-medium text-brand-goldDark">
+                      <span class="w-2.5 h-2.5 rounded-full bg-brand-gold"></span>
+                      Low-Stimulus Sunday Quiet Hours
+                    </span>
+                  </td>
+                  <td class="py-4 px-5 font-medium text-brand-charcoal">6–7 kids max (ultra-quiet, dimmed lighting)</td>
+                </tr>
+                <tr class="hover:bg-brand-slateLight/40 transition-colors">
+                  <td class="py-4 px-5 font-heading font-semibold text-brand-charcoal">Sunday</td>
+                  <td class="py-4 px-5 text-brand-muted">1:30 PM – 5:30 PM</td>
+                  <td class="py-4 px-5">
+                    <span class="inline-flex items-center gap-2 font-medium text-brand-slateDark">
+                      <span class="w-2.5 h-2.5 rounded-full bg-brand-slate"></span>
+                      Private Sensory-Friendly Birthday &amp; Group Rentals
+                    </span>
+                  </td>
+                  <td class="py-4 px-5 font-medium text-brand-charcoal">1 private family/group only (up to 15 kids)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PRE-LAUNCH PORTAL: FAMILY WAITLIST & CLINICIAN NON-BINDING LOI GENERATOR -->
+    <section id="prelaunch" class="py-16 sm:py-24 bg-white border-y border-brand-charcoal/8">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-heading font-bold uppercase tracking-widest text-brand-tealDark">North Phoenix Pre-Launch</span>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-brand-charcoal mt-2">
+            Reserve Founding Access or Join the Family Waitlist
+          </h2>
+          <p class="text-base text-brand-muted mt-3">
+            Zero payment required today. Clinicians can generate a non-binding Founding Rate Lock Letter of Intent, and parents can join the priority list for Founding Passes.
+          </p>
+        </div>
+
+        <!-- Portal Switcher -->
+        <div class="flex justify-center mt-8">
+          <div class="inline-flex p-1.5 rounded-2xl bg-brand-cream border border-brand-charcoal/10">
+            <button id="portal-tab-clinician" type="button" onclick="switchPortalTab('clinician')" class="px-5 py-3 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-brand-charcoal text-white transition-colors">
+              Clinician Non-Binding LOI
+            </button>
+            <button id="portal-tab-family" type="button" onclick="switchPortalTab('family')" class="px-5 py-3 rounded-xl font-heading font-semibold text-xs sm:text-sm text-brand-charcoal hover:bg-white transition-colors">
+              Family Waitlist
+            </button>
+          </div>
+        </div>
+
+        <!-- Clinician LOI Generator Form -->
+        <div id="portal-panel-clinician" class="mt-8 bg-brand-cream rounded-3xl p-6 sm:p-10 border border-brand-charcoal/10">
+          <form id="clinician-loi-form" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="loi-name" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Clinician Name &amp; Credentials *</label>
+                <input id="loi-name" type="text" required placeholder="e.g., Jordan Rivera, OTR/L" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-tealDark" />
+              </div>
+              <div>
+                <label for="loi-practice" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Practice / LLC Name</label>
+                <input id="loi-practice" type="text" placeholder="e.g., Desert Bloom Pediatric OT" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-tealDark" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="loi-email" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Email Address *</label>
+                <input id="loi-email" type="email" required placeholder="you@practice.com" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-tealDark" />
+              </div>
+              <div>
+                <label for="loi-tier" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Preferred Founding Tier</label>
+                <select id="loi-tier" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-tealDark">
+                  <option value="Flex Clinician ($250/mo - 12 hrs)">Flex Clinician ($250/mo — 12 hrs/mo)</option>
+                  <option value="Core Practice ($475/mo - 25 hrs)" selected>Core Practice ($475/mo — 25 hrs/mo)</option>
+                  <option value="Full Clinic Anchor ($850/mo - 50 hrs)">Full Clinic Anchor ($850/mo — 50 hrs/mo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="loi-notes" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Preferred Days / Equipment Needs (Optional)</label>
+              <input id="loi-notes" type="text" placeholder="e.g., Tue/Thu mornings, Glow Lab + swing access" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-tealDark" />
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-brand-teal text-brand-charcoal font-heading font-bold text-sm sm:text-base hover:bg-brand-tealDark hover:text-white transition-colors shadow-sm">
+              Generate Non-Binding Founding LOI
+            </button>
+          </form>
+
+          <!-- Generated Printable LOI Output -->
+          <div id="loi-result" class="hidden mt-8 pt-6 border-t border-brand-charcoal/15 space-y-4">
+            <div id="loi-printable-area" class="bg-white rounded-2xl p-6 border border-brand-charcoal/15 text-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-brand-charcoal/10 pb-3">
+                <strong class="font-heading font-bold text-base text-brand-charcoal">SPECTRUM PLAYWORKS — NON-BINDING FOUNDING LOI</strong>
+                <span id="loi-date" class="text-xs text-brand-muted"></span>
+              </div>
+              <p class="text-brand-charcoal leading-relaxed">
+                This Non-Binding Letter of Intent confirms that <strong id="out-loi-name"></strong> (<span id="out-loi-practice">Independent Pediatric Practice</span>) expresses interest in a Founding Clinician Membership at <strong>Spectrum Playworks (North Phoenix, AZ)</strong> under the <strong id="out-loi-tier"></strong> tier.
+              </p>
+              <p class="text-xs text-brand-muted">
+                <strong>Non-Binding Terms:</strong> No financial deposit or binding lease obligation is created by this document. Upon facility opening, the clinician receives 14-day priority onboarding to lock the Founding Rate for 12 months.
+              </p>
+              <p class="text-xs text-brand-charcoal">
+                <strong>Contact:</strong> <span id="out-loi-email"></span> • <strong>Notes:</strong> <span id="out-loi-notes">None</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-brand-charcoal text-white font-heading font-semibold text-xs sm:text-sm hover:bg-brand-slateDark transition-colors">
+                Print / Save LOI as PDF
+              </button>
+              <a id="loi-mailto-link" href="#" class="px-5 py-2.5 rounded-xl bg-white border border-brand-charcoal/20 text-brand-charcoal font-heading font-semibold text-xs sm:text-sm hover:bg-brand-tealLight transition-colors">
+                Email Copy to Spectrum Playworks
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Family Waitlist Form -->
+        <div id="portal-panel-family" class="hidden mt-8 bg-brand-cream rounded-3xl p-6 sm:p-10 border border-brand-charcoal/10">
+          <form id="family-waitlist-form" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fam-name" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Parent / Caregiver Name *</label>
+                <input id="fam-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-coralDark" />
+              </div>
+              <div>
+                <label for="fam-email" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Email Address *</label>
+                <input id="fam-email" type="email" required placeholder="parent@email.com" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-coralDark" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fam-zip" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">North Phoenix Zip Code</label>
+                <input id="fam-zip" type="text" placeholder="e.g., 85024, 85027, 85050, 85085" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-coralDark" />
+              </div>
+              <div>
+                <label for="fam-interest" class="block text-xs font-heading font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Most Interested In</label>
+                <select id="fam-interest" class="w-full px-4 py-3 rounded-xl bg-white border border-brand-charcoal/15 text-sm focus:outline-none focus:border-brand-coralDark">
+                  <option value="15-Minute Sensory Reset Passes">15-Minute Sensory Reset Passes</option>
+                  <option value="Capped Open Play & Sunday Quiet Hours">Capped Open Play &amp; Sunday Quiet Hours</option>
+                  <option value="Connecting with an OT / BCBA / SLP on-site">Connecting with an OT / BCBA / SLP on-site</option>
+                  <option value="Sensory-Friendly Birthday Rental">Sensory-Friendly Birthday Rental</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-brand-coral text-white font-heading font-bold text-sm sm:text-base hover:bg-brand-coralDark transition-colors shadow-sm">
+              Join North Phoenix Family Waitlist
+            </button>
+          </form>
+
+          <div id="family-waitlist-result" class="hidden mt-6 p-5 rounded-2xl bg-white border border-brand-teal text-sm text-brand-charcoal space-y-2">
+            <strong class="font-heading font-bold text-brand-tealDark block text-base">You're on the North Phoenix Founding Family List!</strong>
+            <p id="family-waitlist-msg" class="text-brand-muted"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FREQUENTLY ASKED QUESTIONS -->
+    <section id="faq" class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-xs font-heading font-bold uppercase tracking-widest text-brand-tealDark">Safety, ESA &amp; Clinical Clarity</span>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-brand-charcoal mt-2">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="mt-10 space-y-4">
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white rounded-2xl border border-brand-charcoal/10 overflow-hidden" data-open="true">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-brand-charcoal">
+              <span>How do you prevent the gym from getting loud or overcrowded?</span>
+              <svg class="faq-chevron w-5 h-5 text-brand-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-body px-6 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+              Every session requires advance online booking with hard software caps: <strong>10–12 kids max</strong> for Open Play, <strong>6–7 kids max</strong> during Sunday Quiet Hours, and <strong>1 child + 1 adult/therapist</strong> inside our enclosed Sensory Suites (Glow Lab, Acoustic Lounge, and Aroma Pod).
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white rounded-2xl border border-brand-charcoal/10 overflow-hidden" data-open="false">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-brand-charcoal">
+              <span>Can families use Arizona ESA (Empowerment Scholarship Account) funds?</span>
+              <svg class="faq-chevron w-5 h-5 text-brand-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-body hidden px-6 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+              Yes. When you book a session directly with a credentialed pediatric OT, PT, SLP, or BCBA practicing at Spectrum Playworks, your clinician provides an itemized clinical superbill/receipt eligible for Arizona ESA reimbursement. We also provide itemized receipts for supplemental sensory equipment/educational classes per current ADE ESA guidelines.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white rounded-2xl border border-brand-charcoal/10 overflow-hidden" data-open="false">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-brand-charcoal">
+              <span>What safety measures are built in for elopement-prone children?</span>
+              <svg class="faq-chevron w-5 h-5 text-brand-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-body hidden px-6 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+              Our entry uses a double-door smart-lock airlock vestibule with high-mounted safety releases, 100% flush natural cork flooring with zero trip lips, padded swing clearance zones, and clear sightlines across the main floor.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-white rounded-2xl border border-brand-charcoal/10 overflow-hidden" data-open="false">
+            <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-base sm:text-lg text-brand-charcoal">
+              <span>How do the Dual HIPAA Charting / Consult Pods work for clinicians?</span>
+              <svg class="faq-chevron w-5 h-5 text-brand-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-body hidden px-6 pb-5 text-sm sm:text-base text-brand-muted leading-relaxed">
+              Positioned right off the front-right entry corridor, our two 6.5' × 10' sound-insulated pods let therapists step straight off the play floor into a private room for SOAP notes or parent debriefings. Each door features a narrow vertical glass strip for clinical safety visibility positioned so laptop screens remain shielded from hallway view.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="bg-brand-charcoal text-white/85 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-heading font-bold text-lg text-white">Spectrum Playworks</p>
+        <p class="text-xs sm:text-sm text-white/70 mt-1">
+          North Phoenix, AZ • Hybrid Sensory Therapy &amp; Capped Recreation Facility
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-5 text-xs sm:text-sm">
+        <a href="#zones" class="hover:text-brand-teal transition-colors">6 Zones</a>
+        <a href="#clinicians" class="hover:text-brand-teal transition-colors">Clinician LOI</a>
+        <a href="#reset-passes" class="hover:text-brand-teal transition-colors">Reset Passes</a>
+        <a href="#schedule" class="hover:text-brand-teal transition-colors">Schedule &amp; Caps</a>
+        <a href="mailto:hello@spectrumplayworks.com" class="hover:text-brand-teal transition-colors">hello@spectrumplayworks.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULLSCREEN ARCHITECTURAL RENDERING LIGHTBOX MODAL -->
+  <div id="render-lightbox" class="fixed inset-0 z-50 hidden bg-brand-charcoal/90 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="relative w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-white/20 flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-brand-cream border-b border-brand-charcoal/10">
+        <p id="lightbox-caption" class="text-xs sm:text-sm font-heading font-semibold text-brand-charcoal truncate"></p>
+        <button id="lightbox-close" type="button" aria-label="Close zoomed rendering" class="px-3 py-1.5 rounded-lg bg-brand-charcoal text-white text-xs font-heading font-bold hover:bg-brand-slateDark transition-colors shrink-0">
+          Close ✕
+        </button>
+      </div>
+      <div class="overflow-auto bg-white p-2 sm:p-4 flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto object-contain rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('mobile-menu-icon-open');
+      const iconClose = document.getElementById('mobile-menu-icon-close');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+          if (iconOpen && iconClose) {
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            if (iconOpen && iconClose) {
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      // 2. Hero Audience Switcher (Clinicians vs. Families)
+      const tabClinician = document.getElementById('hero-tab-clinician');
+      const tabFamily = document.getElementById('hero-tab-family');
+      const contentClinician = document.getElementById('hero-content-clinician');
+      const contentFamily = document.getElementById('hero-content-family');
+
+      if (tabClinician && tabFamily && contentClinician && contentFamily) {
+        tabClinician.addEventListener('click', () => {
+          tabClinician.classList.add('bg-brand-charcoal', 'text-white');
+          tabClinician.classList.remove('text-brand-charcoal');
+          tabClinician.setAttribute('aria-selected', 'true');
+
+          tabFamily.classList.remove('bg-brand-charcoal', 'text-white');
+          tabFamily.classList.add('text-brand-charcoal');
+          tabFamily.setAttribute('aria-selected', 'false');
+
+          contentClinician.classList.remove('hidden');
+          contentFamily.classList.add('hidden');
+        });
+
+        tabFamily.addEventListener('click', () => {
+          tabFamily.classList.add('bg-brand-charcoal', 'text-white');
+          tabFamily.classList.remove('text-brand-charcoal');
+          tabFamily.setAttribute('aria-selected', 'true');
+
+          tabClinician.classList.remove('bg-brand-charcoal', 'text-white');
+          tabClinician.classList.add('text-brand-charcoal');
+          tabClinician.setAttribute('aria-selected', 'false');
+
+          contentFamily.classList.remove('hidden');
+          contentClinician.classList.add('hidden');
+        });
+      }
+
+      // 3. Zone Category Filter Buttons
+      const filterBtns = document.querySelectorAll('.zone-filter-btn');
+      const zoneCards = document.querySelectorAll('.zone-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-zone-filter');
+
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-brand-charcoal', 'text-white');
+            b.classList.add('bg-brand-cream', 'text-brand-charcoal');
+          });
+          btn.classList.remove('bg-brand-cream', 'text-brand-charcoal');
+          btn.classList.add('bg-brand-charcoal', 'text-white');
+
+          zoneCards.forEach(card => {
+            const cat = card.getAttribute('data-zone-cat');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Click-to-Zoom Architectural Concept Board Lightbox
+      const lightbox = document.getElementById('render-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, caption, altText) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = altText || caption || 'Architectural rendering';
+        if (lightboxCaption) lightboxCaption.textContent = caption || '';
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        if (lightboxImg) lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.pod-render').forEach(fig => {
+        const triggerZoom = () => {
+          const src = fig.getAttribute('data-lightbox-src') || fig.querySelector('img')?.src;
+          const caption = fig.getAttribute('data-lightbox-caption') || '';
+          const alt = fig.querySelector('img')?.alt || caption;
+          if (src) openLightbox(src, caption, alt);
+        };
+
+        fig.addEventListener('click', triggerZoom);
+        fig.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerZoom();
+          }
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      // 5. FAQ Accordion Toggles
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const body = item?.querySelector('.faq-body');
+          if (!item || !body) return;
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+          body.classList.toggle('hidden', isOpen);
+        });
+      });
+
+      // 6. Clinician Non-Binding LOI Form Handler
+      const loiForm = document.getElementById('clinician-loi-form');
+      if (loiForm) {
+        loiForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('loi-name').value.trim();
+          const practice = document.getElementById('loi-practice').value.trim() || 'Independent Pediatric Practice';
+          const email = document.getElementById('loi-email').value.trim();
+          const tier = document.getElementById('loi-tier').value;
+          const notes = document.getElementById('loi-notes').value.trim() || 'None specified';
+
+          document.getElementById('out-loi-name').textContent = name;
+          document.getElementById('out-loi-practice').textContent = practice;
+          document.getElementById('out-loi-tier').textContent = tier;
+          document.getElementById('out-loi-email').textContent = email;
+          document.getElementById('out-loi-notes').textContent = notes;
+          document.getElementById('loi-date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric', month: 'long', day: 'numeric'
+          });
+
+          const subject = encodeURIComponent(`Founding Clinician Non-Binding LOI — ${name}`);
+          const body = encodeURIComponent(
+            `Hello Spectrum Playworks,\n\nI would like to submit my Non-Binding Founding Clinician Letter of Intent:\n\n` +
+            `Clinician: ${name}\nPractice: ${practice}\nEmail: ${email}\nPreferred Tier: ${tier}\nNotes: ${notes}\n`
+          );
+          document.getElementById('loi-mailto-link').href = `mailto:hello@spectrumplayworks.com?subject=${subject}&body=${body}`;
+
+          const resultBox = document.getElementById('loi-result');
+          resultBox.classList.remove('hidden');
+          resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+
+      // 7. Family Waitlist Form Handler
+      const famForm = document.getElementById('family-waitlist-form');
+      if (famForm) {
+        famForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('fam-name').value.trim();
+          const email = document.getElementById('fam-email').value.trim();
+          const interest = document.getElementById('fam-interest').value;
+
+          document.getElementById('family-waitlist-msg').textContent =
+            `Thank you, ${name}! We've noted your interest in "${interest}" and will send early Founding Pass updates to ${email}.`;
+          document.getElementById('family-waitlist-result').classList.remove('hidden');
+        });
+      }
+    });
+
+    // Global Helper Functions for Inline CTA Links
+    function switchPortalTab(tab) {
+      const btnClinician = document.getElementById('portal-tab-clinician');
+      const btnFamily = document.getElementById('portal-tab-family');
+      const panelClinician = document.getElementById('portal-panel-clinician');
+      const panelFamily = document.getElementById('portal-panel-family');
+
+      if (!btnClinician || !btnFamily || !panelClinician || !panelFamily) return;
+
+      if (tab === 'clinician') {
+        btnClinician.classList.add('bg-brand-charcoal', 'text-white');
+        btnClinician.classList.remove('text-brand-charcoal');
+        btnFamily.classList.remove('bg-brand-charcoal', 'text-white');
+        btnFamily.classList.add('text-brand-charcoal');
+        panelClinician.classList.remove('hidden');
+        panelFamily.classList.add('hidden');
+      } else {
+        btnFamily.classList.add('bg-brand-charcoal', 'text-white');
+        btnFamily.classList.remove('text-brand-charcoal');
+        btnClinician.classList.remove('bg-brand-charcoal', 'text-white');
+        btnClinician.classList.add('text-brand-charcoal');
+        panelFamily.classList.remove('hidden');
+        panelClinician.classList.add('hidden');
+      }
+    }
+
+    function selectLoiTier(tierValue) {
+      switchPortalTab('clinician');
+      const select = document.getElementById('loi-tier');
+      if (select) select.value = tierValue;
+    }
+  </script>
+</body>
+</html>
